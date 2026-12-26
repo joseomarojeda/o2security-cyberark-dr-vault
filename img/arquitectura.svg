@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" class="diagram" role="img" aria-label="Arquitectura PAM: flujo normal, replicación y contingencia"><title>Arquitectura PAM: Vault principal y DR Vault</title><style>
+.diagram {font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:#e8f0fa}
+.frame{fill:#0b1422;stroke:#263850;stroke-width:1.2}
+.gridline{stroke:#24364b;stroke-width:.7;opacity:.35}
+.group{fill:#101e30;stroke:#2c4562;stroke-width:1.5}
+.node{fill:#14253b;stroke:#39526e;stroke-width:1.5}
+.title{font-size:20px;font-weight:700;fill:#edf5ff}
+.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:700;fill:#9fb5cc}
+.ip{font-size:16px;font-family:monospace;fill:#b7cce2}
+.host{font-size:15px;font-weight:550;fill:#d4e4f4}
+.pill{fill:#193e3c}
+.pilltext{font-size:11px;font-weight:700;fill:#8cf4cd;letter-spacing:.4px}
+.path{fill:none;stroke-width:2.5;stroke-linecap:round}
+.normal,.rep{stroke:#50d9c5}
+.backup{stroke:#6b819b;stroke-dasharray:7 8}
+.flow{fill:none;stroke:#b9fff1;stroke-width:4;stroke-linecap:round;stroke-dasharray:3 23;animation:flow 1.1s linear infinite}
+.fallback-flow{opacity:0;stroke:#ffc187}
+@keyframes flow{to{stroke-dashoffset:-52}}
+.label{fill:#c4d7e9;font-size:14px;font-weight:600}
+.small{fill:#96adc5;font-size:12px}
+.status{fill:#44dfb5}
+.drstatus{fill:#7c98b6}
+.mode-fail .normal,.mode-fail .rep{stroke:#844f60;marker-end:url(#arrow-muted);stroke-dasharray:5 7}
+.mode-fail .normal-flow,.mode-fail .rep-flow{opacity:0}
+.mode-fail .backup{stroke:#ffb36c;marker-end:url(#arrow-fail);stroke-dasharray:none}
+.mode-fail .fallback-flow{opacity:1}
+.mode-fail #vault .node{stroke:#ef7886;fill:#30213a}
+.mode-fail #dr .node{stroke:#ffb36c;fill:#2f2931}
+.mode-fail .status{fill:#ef7886}
+.mode-fail .drstatus{fill:#ffb36c}
+.mode-fail .pill{fill:#4a2938}
+.mode-fail .pilltext{fill:#ffb1bc}
+.mode-fail .drpill{fill:#503b29}
+.mode-fail .drpilltext{fill:#ffce9d}
+.paused .flow{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+<defs>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" class="gridline" fill="none"/></pattern>
+ <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#50d9c5"/></marker>
+ <marker id="arrow-muted" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8193aa"/></marker>
+ <marker id="arrow-fail" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#ffb36c"/></marker>
+</defs>
+<rect x="1" y="1" width="1198" height="458" rx="20" class="frame"/>
+<rect x="1" y="1" width="1198" height="458" rx="20" fill="url(#grid)"/>
+<text x="34" y="38" class="eyebrow">COMPONENTES PAM</text>
+<text x="600" y="38" text-anchor="middle" class="eyebrow">VAULT PRIMARIO</text>
+<text x="1040" y="38" text-anchor="middle" class="eyebrow">RECUPERACIÓN</text>
+<path class="path normal" d="M294 166H465" marker-end="url(#arrow)"/>
+<path class="flow normal-flow" d="M296 166H457"/>
+<path class="path rep" d="M735 166H904" marker-end="url(#arrow)"/>
+<path class="flow rep-flow" d="M737 166H896"/>
+<path class="path backup" d="M294 280C345 280 344 365 430 365H780C857 365 861 280 904 280" marker-end="url(#arrow-muted)"/>
+<path class="flow fallback-flow" d="M296 280C345 280 344 365 430 365H780C857 365 861 280 896 280"/>
+<text x="379" y="132" text-anchor="middle" class="label" id="normal-label">Operación normal</text>
+<text x="379" y="151" text-anchor="middle" class="small">TCP 1858</text>
+<text x="819" y="132" text-anchor="middle" class="label" id="rep-label">Replicación</text>
+<text x="819" y="151" text-anchor="middle" class="small">TCP 1858</text>
+<rect x="470" y="345" width="260" height="40" rx="10" fill="#0b1422" stroke="#283b52"/>
+<text x="600" y="369" text-anchor="middle" class="label" id="backup-label">Solo si cae el principal</text>
+
+<rect x="26" y="66" width="268" height="252" rx="15" class="group"/>
+<g id="pvwa" class="component" data-title="PVWA y CPM">
+<rect x="39" y="80" width="242" height="105" rx="10" class="node"/>
+<text x="55" y="109" class="title">PVWA y CPM</text>
+<text x="55" y="137" class="ip">192.168.100.32</text>
+<text x="55" y="163" class="small">Acceso y gestión de credenciales</text>
+</g>
+<g id="psm" class="component" data-title="PSM">
+<rect x="39" y="199" width="242" height="105" rx="10" class="node"/>
+<text x="55" y="228" class="title">PSM</text>
+<text x="55" y="256" class="ip">192.168.100.33</text>
+<text x="55" y="282" class="small">Gestión de sesiones privilegiadas</text>
+</g>
+<g id="vault" class="component" data-title="Vault principal">
+<rect x="465" y="66" width="270" height="252" rx="15" class="node"/>
+<circle cx="488" cy="93" r="5" class="status"/>
+<text x="503" y="98" class="small" id="vault-health">Disponible</text>
+<text x="484" y="144" class="title">Vault principal</text>
+<text x="484" y="176" class="host">O2SECURITYV01</text>
+<text x="484" y="201" class="ip">192.168.100.31</text>
+<path d="M484 225H716" stroke="#39526e"/>
+<rect x="484" y="244" width="232" height="34" rx="7" class="pill"/>
+<text x="600" y="265" text-anchor="middle" class="pilltext" id="primary-state">SERVICIO ACTIVO</text>
+</g>
+<g id="dr" class="component" data-title="DR Vault">
+<rect x="904" y="66" width="270" height="252" rx="15" class="node"/>
+<circle cx="927" cy="93" r="5" class="drstatus"/>
+<text x="942" y="98" class="small" id="dr-health">En espera</text>
+<text x="923" y="144" class="title">DR Vault</text>
+<text x="923" y="176" class="host">O2SECURITYDR01</text>
+<text x="923" y="201" class="ip">192.168.100.34</text>
+<path d="M923 225H1155" stroke="#39526e"/>
+<rect x="923" y="244" width="232" height="34" rx="7" class="drpill" fill="#26394e"/>
+<text x="1039" y="265" text-anchor="middle" class="drpilltext" fill="#b4cce3" font-size="11" font-weight="700" id="dr-state">REPLICA / STANDBY</text>
+</g>
+<circle cx="37" cy="424" r="5" fill="#50d9c5"/><text x="50" y="428" class="small">Flujo normal / replicación</text>
+<path d="M265 424H290" stroke="#8193aa" stroke-width="2.5" stroke-dasharray="5 5"/><text x="300" y="428" class="small">Ruta contingente</text>
+<text x="1166" y="428" text-anchor="end" class="small">Esquema lógico · no es monitoreo en vivo</text>
+</svg>

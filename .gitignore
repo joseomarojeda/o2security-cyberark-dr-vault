@@ -1,0 +1,17 @@
+# Llaves y certificados del Vault
+*.key
+*.pem
+*.pvk
+*.pfx
+rndbase.dat
+
+# Credenciales y licencia
+*.pass
+*.cred
+user.ini
+License.xml
+
+# Instaladores
+*.exe
+*.msi
+*.zip
