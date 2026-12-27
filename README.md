@@ -39,7 +39,7 @@ El sistema operativo es Windows Server 2025, en máquinas virtuales de VMware.
 | 1 | [Preparación del servidor: nombre, red y hora](docs/01-preparacion-servidor.md) | Terminado |
 | 2 | [Registro DNS, archivo hosts y prerrequisitos](docs/02-prerrequisitos.md) | Terminado |
 | 3 | [Llaves de Operator](docs/03-llaves-operator.md) | Terminado |
-| 4 | Instalación del Digital Vault en el DR | Pendiente |
+| 4 | [Instalación del Digital Vault en el DR](docs/04-instalacion-vault.md) | Terminado |
 | 5 | PrivateArk Client y revisión del Vault vacío | Pendiente |
 | 6 | Usuario DR en el Vault principal | Pendiente |
 | 7 | Instalación del servicio de Disaster Recovery | Pendiente |
