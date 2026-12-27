@@ -44,7 +44,7 @@ El sistema operativo es Windows Server 2025, en máquinas virtuales de VMware.
 | 6 | [Usuario DR en el Vault principal](docs/06-usuario-dr.md) | Terminado |
 | 7 | [Instalación del servicio de Disaster Recovery](docs/07-servicio-disaster-recovery.md) | Terminado |
 | 8 | [Verificación de la replicación](docs/08-verificacion-replicacion.md) | Terminado |
-| 9 | PVWA, CPM y PSM con las dos direcciones del Vault | Pendiente |
+| 9 | [PVWA, CPM y PSM con las dos direcciones del Vault](docs/09-componentes-dos-direcciones.md) | Terminado |
 | 10 | Prueba de failover | Pendiente |
 | 11 | Regreso al Vault principal (failback) | Pendiente |
 
