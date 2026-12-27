@@ -9,6 +9,7 @@ rndbase.dat
 *.pass
 *.cred
 user.ini
+*.entropy
 License.xml
 
 # Instaladores

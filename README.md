@@ -1,10 +1,10 @@
 <h1><img src="img/titulo.svg" width="100%" alt="DR Vault de CyberArk PAM 15.2, laboratorio O2SECURITY.COM"></h1>
 
-En este repositorio documento cómo agrego un DR Vault a mi laboratorio de CyberArk PAM Self-Hosted 15.2. El DR Vault es un segundo Digital Vault que mantiene una copia de los datos del principal. Si el principal se cae, el DR toma su lugar y las contraseñas guardadas siguen disponibles.
+En este repositorio documento cómo agregué un DR Vault a mi laboratorio de CyberArk PAM Self-Hosted 15.2. El DR Vault es un segundo Digital Vault que mantiene una copia de los datos del principal. Si el principal se cae, el DR toma su lugar y las contraseñas guardadas siguen disponibles.
 
-Parto de la instalación que ya tenía hecha en [o2security-cyberark-pam](https://github.com/joseomarojeda/o2security-cyberark-pam), que a su vez usa el dominio de [o2security-ad-dns](https://github.com/joseomarojeda/o2security-ad-dns). Cada paso lleva la explicación, los comandos que usé y capturas del resultado. Los problemas que salgan van en [HALLAZGOS.md](HALLAZGOS.md), con su causa y su solución.
+Parto de la instalación que ya tenía hecha en [o2security-cyberark-pam](https://github.com/joseomarojeda/o2security-cyberark-pam), que a su vez usa el dominio de [o2security-ad-dns](https://github.com/joseomarojeda/o2security-ad-dns). Cada paso lleva la explicación, los comandos que usé y capturas del resultado. Los problemas que salieron están en [HALLAZGOS.md](HALLAZGOS.md), con su causa y su solución.
 
-> En construcción. La tabla de pasos indica qué está terminado.
+El DR ya replica y lo probé completo: detuve el Vault principal, el DR tomó el control con PVWA, CPM y PSM conectados, y después regresé la operación al principal.
 
 ## Arquitectura
 
@@ -28,7 +28,7 @@ El sistema operativo es Windows Server 2025, en máquinas virtuales de VMware.
 
 - El mismo build que el Vault principal, `15.2.5.158`.
 - Las mismas llaves de Operator que el principal. Con un juego nuevo no podría abrir los datos replicados.
-- Una licencia válida para el DR.
+- Una licencia válida para el DR. En el laboratorio usé la misma del Vault principal y funcionó en la replicación y en el failover.
 - La hora sincronizada con la del resto de los servidores.
 - Comunicación con el Vault principal por el puerto 1858.
 
