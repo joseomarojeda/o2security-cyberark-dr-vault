@@ -36,7 +36,7 @@ El sistema operativo es Windows Server 2025, en máquinas virtuales de VMware.
 
 | # | Paso | Estado |
 |---|---|---|
-| 1 | Preparación del servidor: nombre, red y hora | Pendiente |
+| 1 | [Preparación del servidor: nombre, red y hora](docs/01-preparacion-servidor.md) | Terminado |
 | 2 | Registro DNS, archivo hosts y prerrequisitos | Pendiente |
 | 3 | Llaves de Operator y licencia | Pendiente |
 | 4 | Instalación del Digital Vault en el DR | Pendiente |
