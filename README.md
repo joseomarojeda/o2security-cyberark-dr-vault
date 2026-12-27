@@ -46,7 +46,7 @@ El sistema operativo es Windows Server 2025, en máquinas virtuales de VMware.
 | 8 | [Verificación de la replicación](docs/08-verificacion-replicacion.md) | Terminado |
 | 9 | [PVWA, CPM y PSM con las dos direcciones del Vault](docs/09-componentes-dos-direcciones.md) | Terminado |
 | 10 | [Prueba de failover](docs/10-prueba-failover.md) | Terminado |
-| 11 | Regreso al Vault principal (failback) | Pendiente |
+| 11 | [Regreso al Vault principal (failback)](docs/11-failback.md) | Terminado |
 
 ## Estructura del repositorio
 
