@@ -41,7 +41,7 @@ El sistema operativo es Windows Server 2025, en máquinas virtuales de VMware.
 | 3 | [Llaves de Operator](docs/03-llaves-operator.md) | Terminado |
 | 4 | [Instalación del Digital Vault en el DR](docs/04-instalacion-vault.md) | Terminado |
 | 5 | [PrivateArk Client y revisión del Vault vacío](docs/05-privateark-client.md) | Terminado |
-| 6 | Usuario DR en el Vault principal | Pendiente |
+| 6 | [Usuario DR en el Vault principal](docs/06-usuario-dr.md) | Terminado |
 | 7 | Instalación del servicio de Disaster Recovery | Pendiente |
 | 8 | Verificación de la replicación | Pendiente |
 | 9 | PVWA, CPM y PSM con las dos direcciones del Vault | Pendiente |
