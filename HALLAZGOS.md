@@ -8,6 +8,7 @@ Aquí anoto lo que no salió a la primera durante el montaje del DR Vault, qué 
 | 2 | Paso 2 | Al registrar el DR en el DNS, PowerShell respondió que `Add-DnsServerResourceRecordA` no se reconoce como comando. | Lo ejecuté en el DR. Ese comando viene con las herramientas de DNS, que en el laboratorio solo están en el DC. | Lo ejecuté en el DC, sin instalar nada en el DR. El nombre y la IP ya resuelven en los dos sentidos. |
 | 3 | Paso 3 | Al comparar las llaves de los dos servidores, `Server.key` y `RecPub.key` coincidían, pero `RndBase.dat` no. | La copia que había en el DR no era igual al archivo que el Vault principal tiene en operación. | Volví a copiar los archivos al DR y repetí `Get-FileHash`. Los tres coincidieron antes de instalar el Vault. |
 | 4 | Paso 5 | Al abrir el PrivateArk Client salió un aviso de que el navegador podría estar usando un proxy configurado de forma dinámica. | Windows trae activada la detección automática de proxy y el cliente la interpreta como un proxy. En el laboratorio no hay ninguno. Ya me había pasado en el Vault principal. | Di OK y apagué "Automatically detect settings" en Settings > Network & internet > Proxy. El cliente se conecta directo al Vault. |
+| 5 | Paso 8 | Con la replicación funcionando, el PrivateArk Client no pudo entrar al Vault del DR y respondió `ITACM012S Timeout has expired`. | Mientras el DR es réplica, el servicio `PrivateArk Server` está detenido y nadie atiende el puerto 1858. No tiene que ver con la contraseña. | No hay nada que corregir. Al DR solo se entra cuando toma el control. Para saber si está sano se revisan los servicios y `padr.log`. |
 
 ## Capturas
 
@@ -18,3 +19,7 @@ Hallazgo #1. El reloj con 8 horas de adelanto:
 Hallazgo #4. El aviso de proxy del PrivateArk Client:
 
 ![Aviso de proxy](img/05-aviso-proxy.png)
+
+Hallazgo #5. El cliente no puede entrar al DR mientras es réplica:
+
+![Tiempo de espera agotado en el PrivateArk Client](img/08-cliente-dr-timeout.png)
